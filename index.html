@@ -1082,7 +1082,7 @@
         id: 'premium',
         name: 'Премиум',
         badge: 'Максимум',
-        description: 'Декоративная отделка стен, кварц-винил Премиум, обои под покраску, трековый шинопровод, душевая система, бойлер и акриловые подоконники.',
+        description: 'Декоративная штукатурка (15% жилой площади), кварц-винил Премиум, обои под покраску, трековый шинопровод, душевая система, бойлер и акриловые подоконники.',
         baseRatePerM2: 35000,
         tileZones: ['floor', 'walls', 'accent', 'hallway']
       },
@@ -1184,7 +1184,7 @@
         { section: 'Устройство стен (без санузла)', name: 'Шпатлевание стен 2 слой', unit: 'м²', qtyFactor: 'walls', price: 400 },
         { section: 'Устройство стен (без санузла)', name: 'Ошкуривание стен после шпатлевки', unit: 'м²', qtyFactor: 'walls', price: 350 },
         { section: 'Устройство стен (без санузла)', name: 'Грунтовка стен перед декоративкой', unit: 'м²', qtyFactor: 'walls', price: 250 },
-        { section: 'Устройство стен (без санузла)', name: 'Нанесение декоративной штукатурки', unit: 'м²', qtyFactor: 'walls', price: 2500 },
+        { section: 'Устройство стен (без санузла)', name: 'Нанесение декоративной штукатурки (15% от площади стен)', unit: 'м²', qtyFactor: 'decorativePlasterArea', price: 2500 },
         { section: 'Устройство стен (без санузла)', name: 'Устройство подоконника (акрил)', unit: 'шт.', qtyFactor: 'roomsPlusKitchen', price: 4500 },
         { section: 'Устройство стен санузла', name: 'Огрунтовка поверхности стены в ванной комнате', unit: 'м²', qtyFactor: 'wetWalls', price: 250 },
         { section: 'Устройство стен санузла', name: 'Штукатурка стен цементной смесью', unit: 'м²', qtyFactor: 'wetWalls', price: 1200 },
@@ -1377,6 +1377,11 @@
         { "id": "wpp-4", "sku": "WPP-WAV", "name": "Обои под покраску Вертикальная полоса / Волна", "spec": "Деликатный линейный рельеф, 1.06×25 м", "unit": "м²", "price": 620, "qtyMode": "walls", "accent": "#a8a29e", "url": "", "imageUrl": "" },
         { "id": "wpp-5", "sku": "WPP-GLS", "name": "Обои под покраску Стеклообои Паутинка Премиум", "spec": "Армирующий стеклохолст повышенной плотности", "unit": "м²", "price": 750, "qtyMode": "walls", "accent": "#64748b", "url": "", "imageUrl": "" }
       ],
+      "decorative_plaster": [
+        { "id": "dp-1", "sku": "DP-01", "name": "Декоративная штукатурка Шёлк (Мокрый шёлк)", "spec": "Перламутровая, влагостойкая, расход 0.15 кг/м²", "unit": "м²", "price": 650, "qtyMode": "decorativePlasterArea", "accent": "#cbd5e1", "url": "", "imageUrl": "" },
+        { "id": "dp-2", "sku": "DP-02", "name": "Декоративная штукатурка Травертин (под камень)", "spec": "Фактурная минеральная, матовая, износостойкая", "unit": "м²", "price": 780, "qtyMode": "decorativePlasterArea", "accent": "#d6cbb8", "url": "", "imageUrl": "" },
+        { "id": "dp-3", "sku": "DP-03", "name": "Декоративная штукатурка Замша / Бархат", "spec": "Тактильный матовый эффект, глубокий оттенок", "unit": "м²", "price": 890, "qtyMode": "decorativePlasterArea", "accent": "#94a3b8", "url": "", "imageUrl": "" }
+      ],
       "bathtubs": [
         { "id": "bath-1", "sku": "89400167", "name": "Ванна AM.PM Moxie W9MA-170-070W-A2ROFL 170×70 см", "spec": "Акриловая 5 мм, на каркасе, белая", "unit": "шт.", "price": 26500, "qtyMode": "bathrooms", "accent": "#e2e8f0", "url": "https://tyumen.lemanapro.ru/product/vanna-ampm-moxie-w9ma-170-070w-a2rofl-s-karkasom-i-sifonom-akrilovaya-170x70-sm-89400167/", "imageUrl": "https://cdn.lemanapro.ru/lmru/image/upload/c_pad/q_auto/f_auto/w_1000/h_1000/v1731587918/lmcode/zCknybNTDEmJvTHjt2EsFQ/89400167_i_02.jpg" },
         { "id": "bath-2", "sku": "82150852", "name": "Ванна Alcora стальная", "spec": "170x70 см ножки в комплекте", "unit": "шт.", "price": 12523, "qtyMode": "bathrooms", "accent": "#cbd5e1", "url": "https://tyumen.lemanapro.ru/product/vanna-alcora-stalnaya-170x70-sm-nozhki-v-komplekte-82150852/", "imageUrl": "https://cdn.lemanapro.ru/lmru/image/upload/c_pad/q_auto/f_auto/w_1000/h_1000/v1562758688/lmcode/YYqYeduTqUmj5M4255js3w/82150852.png" },
@@ -1523,6 +1528,7 @@
         flooring_premium: 'qvp-1',
         wallCovering: 'wp-1',
         wallCovering_paintable: 'wpp-1',
+        decorative_plaster: 'dp-1',
         bathtub: 'bath-1',
         toilet: 'toi-1',
         toilet_premium: 'toip-1',
@@ -1648,6 +1654,7 @@
       const approxPerimeter = totalArea > 0 ? Math.sqrt(totalArea) * 4 * 1.45 : 0;
       const perimeter = round1(approxPerimeter);
       const walls = round1(livingArea * height);
+      const decorativePlasterArea = round1(walls * 0.15);
 
       const wetWalls = round1(wetFloor * height * 1.7);
       const accentWall = round1(wetWalls * 0.25);
@@ -1685,6 +1692,7 @@
         livingFloor,
         perimeter,
         walls,
+        decorativePlasterArea,
         wetWalls,
         wetWallsMain,
         accentWall,
@@ -1729,6 +1737,7 @@
         case 'wetFloor': return v.wetFloor;
         case 'halfWetFloor': return v.halfWetFloor;
         case 'walls': return v.walls;
+        case 'decorativePlasterArea': return v.decorativePlasterArea;
         case 'wetWalls': return v.wetWalls;
         case 'wetWallsMain': return v.wetWallsMain;
         case 'accentWall': return v.accentWall;
@@ -1982,6 +1991,7 @@
       }
       if (tariffId === 'premium') {
         return [
+          { slotKey: 'decorative_plaster', category: 'decorative_plaster', title: 'Декоративная штукатурка (15% от площади стен)', subtitle: '3 варианта на выбор (15% от площади стен)', qtyOverride: 'decorativePlasterArea' },
           { slotKey: 'windowsill_acrylic', category: 'windowsill_acrylic', title: 'Подоконники акриловые', subtitle: '1 подоконник на каждую жилую комнату + кухня', qtyOverride: 'roomsPlusKitchen' },
           { slotKey: 'curtain_rods', category: 'curtain_rods', title: 'Карнизы для штор', subtitle: '1 карниз на каждую жилую комнату + кухня', qtyOverride: 'roomsPlusKitchen' },
           { slotKey: 'towel_warmer_premium', category: 'towel_warmer_premium', title: 'Полотенцесушитель Премиум', subtitle: '1 шт. на каждый санузел', qtyOverride: 'bathrooms' },
@@ -3045,6 +3055,7 @@
         porcelain_600x1200: 'Керамогранит 600×1200',
         wallpapers: 'Обои',
         wallpapers_paintable: 'Обои под покраску',
+        decorative_plaster: 'Декоративная штукатурка',
         bathtubs: 'Ванны',
         toilets: 'Инсталляции и унитазы',
         toilets_premium: 'Инсталляции и унитазы (Премиум)',
